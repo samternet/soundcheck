@@ -290,7 +290,7 @@ async function pollConnection(c: any) {
     }
 
     const title = String(metadata?.Name || s.trackTitle || '')
-    const artist = String(metadata?.AlbumArtist || metadata?.Artists?.[0] || s.artist || '')
+    const artist = String(metadata?.Artists?.[0] || metadata?.AlbumArtist || s.artist || '')
     const album = String(metadata?.Album || s.album || '')
     const duration = Math.max(Number(s.durationMs || 0), ticksToMs(metadata?.RunTimeTicks))
     const genres = genresFor(metadata, s.genres)
