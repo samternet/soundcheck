@@ -169,7 +169,7 @@ export async function getActiveSessions(
       itemId: String(s.NowPlayingItem?.Id || ''),
       trackTitle: String(s.NowPlayingItem?.Name || ''),
       album: String(s.NowPlayingItem?.Album || ''),
-      artist: String(s.NowPlayingItem?.AlbumArtist || s.NowPlayingItem?.Artists?.[0] || ''),
+      artist: String(s.NowPlayingItem?.Artists?.[0] || s.NowPlayingItem?.AlbumArtist || ''),
       durationMs: ticksToMs(s.NowPlayingItem?.RunTimeTicks),
       positionMs: ticksToMs(s.PlayState?.PositionTicks),
       isPaused: Boolean(s.PlayState?.IsPaused),
